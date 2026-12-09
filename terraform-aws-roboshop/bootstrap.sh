@@ -8,6 +8,6 @@ ansible-pull \
   -U https://github.com/ksnaidu/12PM.git \
   -e component=$component \
   -e env=$env \
-  ansible-roboshop-roles/main.yml
+  ansible-roboshop-roles.tf/main.yml
 
 
