@@ -1,0 +1,49 @@
+networks:
+  default:
+    driver: bridge
+    name: roboshop
+
+
+services:
+
+  mongodb:
+    image: satyamnaidu/mongodb:v1
+    container_name: mongodb
+    
+
+  catalogue:
+    image: satyamnaidu/catalogue:v1
+    container_name: catalogue
+    depends_on:
+      - mongodb
+
+  redis:
+    image: redis:7.0
+    container_name: redis
+  
+
+  user:
+    image: satyamnaidu/user:v1
+    container_name: user
+    depends_on:
+      - redis
+      - mongodb
+
+  cart:
+    image: satyamnaidu/cart:v1
+    container_name: cart
+    depends_on:
+      - catalogue
+      - redis
+
+  mysql:
+    image: satyamnaidu/mysql:v1
+    container_name: mysql
+    
+
+  shipping:
+    image: satyamnaidu/shipping:v1
+    container_name: shipping
+    depends_on:
+      - mysql
+      - cart
