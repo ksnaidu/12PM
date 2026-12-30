@@ -4,7 +4,7 @@ COPY package.json .
 COPY *.js .
 RUN npm install
 
-FROM node:20-alpine3:21
+FROM node:20-alpine3.21
 RUN addgroup -S roboshop && adduser -S roboshop -G roboshop
 ENV MONGO="true" \
      REDIS_URL="redis://redis:6379" \
