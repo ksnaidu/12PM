@@ -2,15 +2,20 @@ networks:
   default:
     driver: bridge
     name: roboshop
-    external: true
 
+volumes:
+  mongodb:
+  redis:
+  mysql:
+  rabbitmq:
 
 services:
 
   mongodb:
     image: satyamnaidu/mongodb:v1
     container_name: mongodb
-    
+    volumes:
+      - mongodb:/data/db
 
   catalogue:
     image: satyamnaidu/catalogue:v1
@@ -21,7 +26,8 @@ services:
   redis:
     image: redis:7.0
     container_name: redis
-  
+    volumes:
+      - redis:/data
 
   user:
     image: satyamnaidu/user:v1
@@ -40,7 +46,8 @@ services:
   mysql:
     image: satyamnaidu/mysql:v1
     container_name: mysql
-    
+    volumes:
+      - mysql:/var/lib/mysql
 
   shipping:
     image: satyamnaidu/shipping:v1
@@ -52,11 +59,12 @@ services:
   rabbitmq:
     image: rabbitmq:3
     container_name: rabbitmq
+    volumes:
+      - rabbitmq:/var/lib/rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
 
-  
   payment:
     image: satyamnaidu/payment:v1
     container_name: payment
@@ -72,7 +80,7 @@ services:
       - rabbitmq
       - cart
       - user
-  
+
   frontend:
     image: satyamnaidu/frontend:v1
     container_name: frontend
@@ -84,5 +92,3 @@ services:
       - cart
       - shipping
       - payment
-
-
